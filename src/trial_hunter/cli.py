@@ -39,9 +39,13 @@ async def _run_async(dry_run: bool) -> None:
         from trial_hunter.notion_store import create_notion_client, load_latest_run
 
         notion = create_notion_client(settings.notion_token)
-        previous_run = load_latest_run(
-            notion, settings.notion_runs_db_id, settings.notion_trials_db_id
-        )
+        try:
+            previous_run = load_latest_run(
+                notion, settings.notion_runs_db_id, settings.notion_trials_db_id
+            )
+        except Exception:
+            typer.echo("Could not load previous run from Notion (first run?). Continuing...")
+            previous_run = None
 
     typer.echo("Running trial hunter pipeline...")
     try:

@@ -208,8 +208,8 @@ def load_latest_run(
 ) -> RunRecord | None:
     """Load the most recent run record from Notion."""
     # Query run history sorted by Run At descending
-    results = client.databases.query(
-        database_id=runs_db_id,
+    results = client.data_sources.query(
+        data_source_id=runs_db_id,
         sorts=[{"property": "Run At", "direction": "descending"}],
         page_size=1,
     )
@@ -225,8 +225,8 @@ def load_latest_run(
     run_at = datetime.fromisoformat(run_at_str) if run_at_str else datetime.now(timezone.utc)
 
     # Load the top trials for this run
-    trial_results = client.databases.query(
-        database_id=trials_db_id,
+    trial_results = client.data_sources.query(
+        data_source_id=trials_db_id,
         filter={"property": "Run ID", "rich_text": {"equals": run_id}},
     )
 
