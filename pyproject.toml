@@ -1,0 +1,24 @@
+[project]
+name = "trial-hunter"
+version = "0.1.0"
+description = "Clinical trial hunter for leiomyosarcoma — continuously searches, scores, and ranks relevant trials"
+requires-python = ">=3.14"
+dependencies = [
+    "pydantic-ai",
+    "pydantic-settings",
+    "httpx",
+    "typer",
+    "pyyaml",
+    "notion-client",
+    "python-dotenv",
+]
+
+[project.scripts]
+trial-hunter = "trial_hunter.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trial_hunter"]
